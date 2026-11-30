@@ -4,6 +4,8 @@
 ```
 .
 ├── conversion.py
+├── conversion_adaptatif.py
+├── mpeg2dec_b5.patch
 ├── mpeg2dec.patch
 ├── pyproject.toml
 ├── readme.md
@@ -33,6 +35,15 @@ git apply ../../mpeg2dec.patch
 ./configure
 make
 ./src/mpeg2dec FILE_PATH.m2v -o pgm
+
+# To apply all the changes to mpeg2dec, including parts A and B:
+
+cd tools/mpeg2dec
+git apply ../../mpeg2dec_b5.patch
+./configure
+make
+./src/mpeg2dec FILE_PATH.m2v -o pgm
+
 ```
 `flags.txt`, `frame_period.txt` and pgm files are saved in the `mpeg2dec` directory.  
 
@@ -79,4 +90,8 @@ make # only do this once
 cd ../../
 uv sync # only do this once
 uv run conversion.py tools/mpeg2dec --display --bob
+
+# To use adaptive deinterlacing:
+uv run conversion_adaptatif.py tools/mpeg2dec --display --adaptatif --seuil 15
+
 ```
